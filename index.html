@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chladni Patterns (Pyodide)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Chladni Patterns (Pyodide)</h1>
+  <p>
+    公式：<code>0 = a·sin(π n x)·sin(π m y) + b·sin(π m x)·sin(π n y)</code><br />
+    每一行的 ▶ 都可以单独播放，同一时间可以让多个参数一起变化。
+  </p>
+
+  <!-- a 参数 -->
+  <div class="param-row">
+    <button class="play-btn" id="play-a" disabled>▶</button>
+    <div class="slider-container">
+      <div class="slider-label-line">
+        <span>a</span>
+        <span id="a-value">1.0</span>
+      </div>
+      <input id="a" type="range" min="-10" max="10" step="0.5" value="1" />
+    </div>
+  </div>
+
+  <!-- n 参数 -->
+  <div class="param-row">
+    <button class="play-btn" id="play-n" disabled>▶</button>
+    <div class="slider-container">
+      <div class="slider-label-line">
+        <span>n</span>
+        <span id="n-value">2</span>
+      </div>
+      <input id="n" type="range" min="0" max="10" step="1" value="2" />
+    </div>
+  </div>
+
+  <!-- m 参数 -->
+  <div class="param-row">
+    <button class="play-btn" id="play-m" disabled>▶</button>
+    <div class="slider-container">
+      <div class="slider-label-line">
+        <span>m</span>
+        <span id="m-value">7</span>
+      </div>
+      <input id="m" type="range" min="0" max="10" step="1" value="7" />
+    </div>
+  </div>
+
+  <!-- b 参数 -->
+  <div class="param-row">
+    <button class="play-btn" id="play-b" disabled>▶</button>
+    <div class="slider-container">
+      <div class="slider-label-line">
+        <span>b</span>
+        <span id="b-value">1.0</span>
+      </div>
+      <input id="b" type="range" min="-10" max="10" step="0.5" value="1" />
+    </div>
+  </div>
+
+  <div id="controls-bottom">
+    <button id="run-btn" disabled>Generate Once</button>
+    <span id="status">Loading Pyodide…</span>
+  </div>
+
+  <img id="plot" alt="Chladni pattern will appear here" />
+
+  <!-- Python 代码展示 + 复制 -->
+  <section id="code-section">
+    <h2>Python 代码（NumPy + Matplotlib）</h2>
+    <button id="copy-btn">复制 Python 代码</button>
+    <pre id="py-code"></pre>
+  </section>
+
+  <!-- 加载 Pyodide -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js"></script>
+  
+  <!-- Application modules (order matters) -->
+  <script src="python-code.js"></script>
+  <script src="modules/kernel.js"></script>
+  <script src="modules/kernel-waiter.js"></script>
+  <script src="modules/code-generator.js"></script>
+  <script src="modules/highlighter.js"></script>
+  <script src="modules/ui.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
